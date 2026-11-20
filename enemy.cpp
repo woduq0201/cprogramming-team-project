@@ -4,20 +4,31 @@
 
 int enemy(int livebullet, int blankbullet)
 {
-	if (livebullet >= blankbullet)
-		return 1;                                             // ½ÇÅº ´õ¸¹À¸¸é ½ÇÅº ¹ß»ç
-	else
-		return 0;                                             // °øÆ÷ÅºÀÌ ´õ¸¹À¸¸é °øÆ÷Åº ¹ß»ç
-}
+    // ì „í™”ë¡œ í™•ì¸í•œ íƒ„í™˜ì´ í˜„ìž¬ íƒ„í™˜ì´ë¼ë©´ ì €ìž¥ëœ ì •ë³´ ì‚¬ìš©
+    if (firstbullet == enemyphoneindex)
+        return enemyphonebullet;
 
+    // ë‹ë³´ê¸°ë¡œ í™•ì¸í•œ í˜„ìž¬ íƒ„í™˜ ì •ë³´ ì‚¬ìš©
+    if (enemyknowbullet == 1)
+        return 1;
+
+    if (enemyknowbullet == 2)
+        return 0;
+
+    // ê¸°ì¡´ íŒë‹¨ ë¡œì§
+    if (livebullet >= blankbullet)
+        return 1;
+    else
+        return 0;
+}
 void bulletcount(int bullet[], int allbullet, int firstbullet, int* livebullet, int* blankbullet)
 {
 	*livebullet = 0;
-	*blankbullet = 0;                                         //ÃÑ¾Ë ÃÊ±âÈ­ (¾ÈÇÏ¸é ´õÇØ¹ö¸²)
+	*blankbullet = 0;                                         
 
-	for (int i = firstbullet; i < allbullet; i++)            //Áö±Ý ÀåÀüµÇ¾îÀÖ´Â ÃÑ¾Ë È®ÀÎ
+	for (int i = firstbullet; i < allbullet; i++)            
 		if (bullet[i] == 1)
-			(*livebullet)++;                                 // ()¾øÀ¸¸é +1ÀÌ¾Æ´Ï¶ó ´ÙÀ½ÁÖ¼Ò·Î ÀÌµ¿
+			(*livebullet)++;                                 
 		else
 			(*blankbullet)++;
 }

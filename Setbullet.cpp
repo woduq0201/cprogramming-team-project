@@ -5,7 +5,7 @@
 #include <Windows.h>
 
 int Setbullet(int* allbullet, int* livebullet, int* blankbullet)
-{ 
+{
     if (round == 1)
         goto ONE;
     else if (round == 2)
@@ -14,43 +14,43 @@ int Setbullet(int* allbullet, int* livebullet, int* blankbullet)
         goto THREE;
 
 ONE:
-    *allbullet = rand() % 4 + 2;                     // 2~5발
+    *allbullet = rand() % 4 + 2;                    
     if (*allbullet == 5)
-        *livebullet = rand() % 2 + 2;                // 2 or 3발
+        *livebullet = rand() % 2 + 2;                
     else
-        *livebullet = rand() % (*allbullet - 1) + 1;  // 총 4발이하에서 최소 1발 
+        *livebullet = rand() % (*allbullet - 1) + 1;  
     *blankbullet = *allbullet - *livebullet;
     goto END;
 
 TWO:
-    *allbullet = rand() % 5 + 4;                    // 4~8발
+    *allbullet = rand() % 5 + 4;                    
     if (*allbullet == 4)
-        *livebullet = rand() % (*allbullet - 1) + 1; // 1~3발
+        *livebullet = rand() % (*allbullet - 1) + 1; 
     else if (*allbullet == 5)
-        *livebullet = rand() % 2 + 2;               // 2 or 3발
+        *livebullet = rand() % 2 + 2;               
     else if (*allbullet == 6)
-        *livebullet = rand() % 3 + 2;               // 2~4발
+        *livebullet = rand() % 3 + 2;               
     else if (*allbullet == 7)
-        *livebullet = rand() % 4 + 2;               // 2~5발
+        *livebullet = rand() % 4 + 2;              
     else
-        *livebullet = rand() % 3 + 3;               // 총 8발일때 3~5발
+        *livebullet = rand() % 3 + 3;               
     *blankbullet = *allbullet - *livebullet;
     goto END;
 
 THREE:
-    *allbullet = rand() % 6 + 5;                    // 5~10발
+    *allbullet = rand() % 6 + 5;                   
     if (*allbullet == 5)
-        *livebullet = rand() % 2 + 2;               // 2 or 3발
+        *livebullet = rand() % 2 + 2;               
     else if (*allbullet == 6)
-        *livebullet = rand() % 3 + 2;               // 2~4발
+        *livebullet = rand() % 3 + 2;               
     else if (*allbullet == 7)
-        *livebullet = rand() % 4 + 2;               // 2~5발
+        *livebullet = rand() % 4 + 2;               
     else if (*allbullet == 8)
-        *livebullet = rand() % 3 + 3;               // 3~5발
+        *livebullet = rand() % 3 + 3;               
     else if (*allbullet == 9)
-        *livebullet = rand() % 3 + 4;               // 4~6발
+        *livebullet = rand() % 3 + 4;               
     else
-        *livebullet = rand() % 3 + 4;              // 4~ 6발
+        *livebullet = rand() % 3 + 4;              
     *blankbullet = *allbullet - *livebullet;
     goto END;
 

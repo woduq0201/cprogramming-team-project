@@ -8,53 +8,72 @@ int round = 1;
 
 int main()
 {
-    srand((unsigned)time(NULL));                                  // ´Ù¸¥°Å¿¡¼­ ¾È½áµµµÊ
-    
+    srand((unsigned)time(NULL));                                  
+
     int bullet[10];
     int allbullet, livebullet, blankbullet;
     int myHP, enemyHP;
-    
+
     round = 1;
 
     while (round <= 3)
     {
-        HP(&myHP, &enemyHP);                                                 // ¶ó¿îµå¿¡ µû¶ó¼­ ÇÇ ¼³Á¤
+        printf("\n========== %d ë¼ìš´ë“œ ==========\n", round);
 
-        Setbullet(&allbullet, &livebullet, &blankbullet);                    // ½ÇÅº, °øÆ÷Åº °¹¼ö ¼³Á¤
+        handcuffstate = 0;
 
-        bulletsuffle(bullet, allbullet, livebullet);                         // ¼³Á¤µÈ ÃÑ¾Ë ¹è¿­
+        HP(&myHP, &enemyHP);
 
-        printf("½ÇÅº ¼ö = %d, °øÆ÷Åº ¼ö = %d\n", livebullet, blankbullet);  //ÅØ½ºÆ®¿ë")
+        resetitem();
+
+        Setbullet(&allbullet, &livebullet, &blankbullet);
+        bulletsuffle(bullet, allbullet, livebullet);
+
+        giveitem();
+        enemygiveitem();
+                         
+
+        printf("ì‹¤íƒ„ ìˆ˜ = %d, ê³µí¬íƒ„ ìˆ˜ = %d\n", livebullet, blankbullet);  
         Sleep(1000);
 
         firstbullet = 0;
 
         while (myHP > 0 && enemyHP > 0)
         {
-            if (firstbullet >= allbullet)                                          // ÃÑ¾Ë ´Ù¾²¸é ÀçÀåÀü
+            if (firstbullet >= allbullet)
             {
                 Setbullet(&allbullet, &livebullet, &blankbullet);
                 bulletsuffle(bullet, allbullet, livebullet);
                 firstbullet = 0;
-                printf("½ÇÅº ¼ö = %d, °øÆ÷Åº ¼ö = %d\n", livebullet, blankbullet);  //ÅØ½ºÆ®¿ë")
+
+                giveitem();
+                enemygiveitem();
+
+                printf("ì‹¤íƒ„ ìˆ˜ = %d, ê³µí¬íƒ„ ìˆ˜ = %d\n", livebullet, blankbullet);
             }
-            turn(bullet, &allbullet, &myHP, &enemyHP, livebullet, blankbullet);   //ÃÑ¾Ë ÀÖÀ¸¸é °ÔÀÓ ÁøÇà 
+            turn(bullet, &allbullet, &myHP, &enemyHP, livebullet, blankbullet);   
         }
 
         if (myHP <= 0)
         {
             round = 1;
             T = 1;
-            printf("°ÔÀÓ Àç½ÃÀÛ");                                     // ÅØ½ºÆ®¿ë
-            continue;                                                  //½ÇÆĞ½Ã Ã³À½À¸·Î
+            printf("\nê²Œì„ ì¬ì‹œì‘\n");                                     
+            continue;                                                  
         }
 
         if (enemyHP <= 0 && round <= 2)
         {
             round++;
-            continue;                                                 // ±ú¸é ´ÙÀ½¶ó¿îµå·Î
+            continue;
         }
-        else
-            printf("°ÔÀÓ Å¬¸®¾î");                                     // ÅØ½ºÆ®¿ë
+        else if (enemyHP <= 0 && round == 3)
+        {
+            printf("\nê²Œì„ í´ë¦¬ì–´!\n");
+            break;
+        }
     }
+
+
+
 }

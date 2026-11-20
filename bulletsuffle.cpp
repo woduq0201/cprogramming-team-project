@@ -5,16 +5,16 @@
 #include <Windows.h>
 
 void bulletsuffle(int bullet[], int allbullet, int livebullet)
-{	
+{
 
-	int i,j,temp;
+	int i, j, temp;
 
-	for (i = 0; i < livebullet; i++)                    //½ÇÅº ÀåÀü
+	for (i = 0; i < livebullet; i++)                    
 		bullet[i] = 1;
-	for (i = livebullet; i < allbullet; i++)           //°øÆ÷Åº ÀåÀü
+	for (i = livebullet; i < allbullet; i++)           
 		bullet[i] = 0;
 
-	for (i = allbullet - 1; i > 0; i--)                //ÀåÀüµÈ ÃÑ¾Ë ¼¯±â
+	for (i = allbullet - 1; i > 0; i--)                
 	{
 		j = rand() % (i + 1);
 		temp = bullet[i];

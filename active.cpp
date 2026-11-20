@@ -4,132 +4,168 @@
 #include <Windows.h>
 
 int firstbullet = 0;
+int inventory[8] = { 0 };        // í”Œë ˆì´ì–´ì˜ ì•„ì´í…œ ì¸ë²¤í† ë¦¬
+int enemyinventory[8] = { 0 };   // ë”œëŸ¬ì˜ ì•„ì´í…œ ì¸ë²¤í† ë¦¬
 
 int active()
 {
-	int select;
-	printf("1: ³ª, 2: »ó´ë\n");                                        // 1 = ÀÚ±âÀÚ½Å¿¡°Ô ¹ß»ç , 2 = »ó´ë¿¡°Ô ¹ß»ç
-	scanf("%d", &select);
+    int select;
+    printf("1: ë‚˜, 2: ìƒëŒ€\n");                                        // 1 = ìê¸°ìì‹ ì—ê²Œ ë°œì‚¬ , 2 = ìƒëŒ€ì—ê²Œ ë°œì‚¬
+    scanf("%d", &select);
 
-    while (select != 1 && select != 2)                                 // ´Ù¸¥¼ıÀÚ ÀÔ·Â½Ã ´Ù½Ã ÀÔ·Â
+    while (select != 1 && select != 2)                                 // ë‹¤ë¥¸ìˆ«ì ì…ë ¥ì‹œ ë‹¤ì‹œ ì…ë ¥
     {
-        printf("1: ³ª, 2: »ó´ë\n");
+        printf("1: ë‚˜, 2: ìƒëŒ€\n");
         scanf("%d", &select);
     }
 
-	return select;
+    return select;
 }
 
-int fire(int bullet[], int *allbullet, int *myHP, int *enemyHP)
+int fire(int bullet[], int* allbullet, int* myHP, int* enemyHP)
 {
-	if (firstbullet >= *allbullet)
+    if (firstbullet >= *allbullet)
         return 0;
 
-    int select = active();                                            // ÀÔ·Â¹ŞÀº °ªÀ» select·Î 
+    int select = active();                                            // ì…ë ¥ë°›ì€ ê°’ì„ selectë¡œ 
     int nowbullet = bullet[firstbullet];
 
-    if (select == 1)                                                  // ³ª¿¡°Ô ¹ß»ç
+    if (select == 1)                                                  // ë‚˜ì—ê²Œ ë°œì‚¬
     {
-        if (bullet[firstbullet] == 1)                                 //½ÇÅº
+        if (bullet[firstbullet] == 1)                                 //ì‹¤íƒ„
         {
-			printf("½ÇÅº¹ß»ç\n");						              //ÅØ½ºÆ®¿ë
+            printf("ì‹¤íƒ„ë°œì‚¬\n");						              //í…ìŠ¤íŠ¸ìš©
             printf("\n");
             Sleep(1000);
 
-            (*myHP)--;
+            if (sawstate == 1)
+            {
+                (*myHP) -= 2;
+                printf("í†± íš¨ê³¼! í”¼í•´ëŸ‰ 2\n");
+            }
+            else
+                (*myHP)--;
 
-            printf("³» HP = %d\n", *myHP);                            //ÅØ½ºÆ®¿ë
+            printf("ë‚´ HP = %d\n", *myHP);                            //í…ìŠ¤íŠ¸ìš©
             printf("\n");
             Sleep(1000);
         }
-        else                                                          //°øÆ÷Åº
+        else                                                          //ê³µí¬íƒ„
         {
-            printf("°øÆ÷Åº¹ß»ç\n");
+            printf("ê³µí¬íƒ„ë°œì‚¬\n");
             printf("\n");
         }
     }
-    else                                                              // »ó´ë¿¡°Ô ¹ß»ç
+    else                                                              // ìƒëŒ€ì—ê²Œ ë°œì‚¬
     {
-        if (bullet[firstbullet] == 1)                                 //½ÇÅº
-        { 
-            printf("½ÇÅº¹ß»ç\n");						              //ÅØ½ºÆ®¿ë
+        if (bullet[firstbullet] == 1)                                 //ì‹¤íƒ„
+        {
+            printf("ì‹¤íƒ„ë°œì‚¬\n");						              //í…ìŠ¤íŠ¸ìš©
             printf("\n");
             Sleep(1000);
 
-            (*enemyHP)--;
-            printf("»ó´ë HP = %d\n", *enemyHP);                      //ÅØ½ºÆ®¿ë
-            printf("\n"); 
+            if (sawstate == 1)
+            {
+                (*enemyHP) -= 2;
+                printf("í†± íš¨ê³¼! í”¼í•´ëŸ‰ 2\n");
+            }
+            else
+                (*enemyHP)--;
+            printf("ìƒëŒ€ HP = %d\n", *enemyHP);                      //í…ìŠ¤íŠ¸ìš©
+            printf("\n");
             Sleep(1000);
         }
-        else                                                         //°øÆ÷Åº
-            printf("°øÆ÷Åº¹ß»ç\n");						             //ÅØ½ºÆ®¿ë
+        else                                                         //ê³µí¬íƒ„
+            printf("ê³µí¬íƒ„ë°œì‚¬\n");						             //í…ìŠ¤íŠ¸ìš©
         printf("\n");
-            Sleep(1000);
+        Sleep(1000);
     }
 
+    sawstate = 0;
     firstbullet++;
 
-    if (select == 1 && nowbullet == 0)                             
-        return 1;                             // ³ª¿¡°Ô ½ú´Âµ¥ °øÆ÷Åº
+    if (select == 1 && nowbullet == 0)
+        return 1;                             // ë‚˜ì—ê²Œ ìˆëŠ”ë° ê³µí¬íƒ„
     else
-        return 0;                             // ±×¿ÜÀÇ °æ¿ì
+        return 0;                             // ê·¸ì™¸ì˜ ê²½ìš°
 }
 
-int enemyfire(int bullet[],int livebullet, int blankbullet,int* myHP,int *enemyHP)
+
+int enemyfire(int bullet[], int livebullet, int blankbullet, int* myHP, int* enemyHP)
 {
     int nowbullet = bullet[firstbullet];
 
-    if (enemy(livebullet,blankbullet) == 1)
+    // ë°œì‚¬ ëŒ€ìƒì„ ë¨¼ì € ê²°ì •
+    int target = enemy(livebullet, blankbullet);
+
+    
+
+    if (firstbullet == enemyphoneindex)
     {
-        if (bullet[firstbullet] == 1)
+        enemyphoneindex = -1;
+        enemyphonebullet = -1;
+    }
+
+    if (target == 1)
+    {
+        printf("ìƒëŒ€ì„ íƒ : ë‚˜ì—ê²Œë°œì‚¬\n");
+        Sleep(1000);
+
+        if (nowbullet == 1)
         {
-            printf("»ó´ë¼±ÅÃ : ³ª¿¡°Ô¹ß»ç\n");               //ÅØ½ºÆ®¿ë
-            Sleep(1000);
-            printf("ÃÑ¾Ë : ½ÇÅº\n");                         //ÅØ½ºÆ®¿ë
+            printf("ì´ì•Œ : ì‹¤íƒ„\n");
             printf("\n");
             Sleep(2000);
-            (*myHP)--;
-            printf("³» HP = %d\n", *myHP);                   //ÅØ½ºÆ®¿ë
-            printf("\n");
-            Sleep(1500);
+
+            if (sawstate == 2)
+            {
+                (*myHP) -= 2;
+                printf("í†± íš¨ê³¼! í”¼í•´ëŸ‰ 2\n");
+            }
+            else
+                (*myHP)--;
+
+            printf("ë‚´ HP = %d\n", *myHP);
         }
         else
         {
-            printf("»ó´ë¼±ÅÃ : ³ª¿¡°Ô¹ß»ç\n");               //ÅØ½ºÆ®¿ë
-            Sleep(1000);
-            printf("ÃÑ¾Ë : °øÆ÷Åº\n");                       //ÅØ½ºÆ®¿ë
-            printf("\n");
-            Sleep(2000);
-        } 
+            printf("ì´ì•Œ : ê³µí¬íƒ„\n");
+        }
     }
     else
     {
-        if (bullet[firstbullet] == 1)
+        printf("ìƒëŒ€ì„ íƒ : ë³¸ì¸ì—ê²Œë°œì‚¬\n");
+        Sleep(500);
+
+        if (nowbullet == 1)
         {
-            printf("»ó´ë¼±ÅÃ : º»ÀÎ¿¡°Ô¹ß»ç\n");             //ÅØ½ºÆ®¿ë
-            Sleep(500);
-            printf("ÃÑ¾Ë : ½ÇÅº\n");                         //ÅØ½ºÆ®¿ë
-            printf("\n");
+            printf("ì´ì•Œ : ì‹¤íƒ„\n");
             Sleep(1000);
-            (*enemyHP)--;
-            printf("»ó´ë HP = %d\n", *enemyHP);              //ÅØ½ºÆ®¿ë
-            printf("\n");
-            Sleep(1000);
+
+            if (sawstate == 2)
+            {
+                (*enemyHP) -= 2;
+                printf("í†± íš¨ê³¼! í”¼í•´ëŸ‰ 2\n");
+            }
+            else
+                (*enemyHP)--;
+
+            printf("ìƒëŒ€ HP = %d\n", *enemyHP);
         }
         else
-		{
-			printf("»ó´ë¼±ÅÃ : º»ÀÎ¿¡°Ô¹ß»ç\n");             //ÅØ½ºÆ®¿ë
-            Sleep(500);
-			printf("ÃÑ¾Ë : °øÆ÷Åº\n");                       //ÅØ½ºÆ®¿ë
-            printf("\n");
-            Sleep(1000);
-		}
+        {
+            printf("ì´ì•Œ : ê³µí¬íƒ„\n");
+        }
     }
 
+    sawstate = 0;
     firstbullet++;
+    // í˜„ì¬ íƒ„í™˜ ë°œì‚¬ í›„ ì •ë³´ ì´ˆê¸°í™”
+    enemyknowbullet = 0;
 
-    if(enemy(livebullet, blankbullet) == 0 && nowbullet == 0)
+    if (target == 0 && nowbullet == 0)
         return 1;
     else
         return 0;
 }
+

@@ -21,3 +21,4 @@ void HP(int* myHP,int* enemyHP)
 	}
 }
 
+
