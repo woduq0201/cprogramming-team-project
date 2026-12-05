@@ -1,15 +1,12 @@
-#include <stdio.h>
-#include "1.h"
-
 void cassette(int bullet[], int* allbullet)
 {
-    for (int i = firstbullet; i < *allbullet; i++)
+    if (firstbullet < *allbullet)
     {
-        bullet[i] = !bullet[i];
+        bullet[firstbullet] = !bullet[firstbullet];
     }
 
     // 전화로 확인한 탄환 정보도 반전
-    if (enemyphoneindex >= firstbullet && enemyphoneindex < *allbullet)
+    if (enemyphoneindex == firstbullet)
     {
         enemyphonebullet = !enemyphonebullet;
     }
@@ -20,5 +17,5 @@ void cassette(int bullet[], int* allbullet)
     else if (enemyknowbullet == 2)
         enemyknowbullet = 1;
 
-    printf("카세트 테이프를 사용했습니다! 남은 탄환이 모두 반전되었습니다.\n");
+    printf("카세트 테이프를 사용했습니다! 현재 탄환이 반전되었습니다.\n");
 }
